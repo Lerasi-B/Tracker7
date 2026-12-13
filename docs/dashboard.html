@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker Dashboard</title>
+
+    <link rel="stylesheet" href="./css/dashboard.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <h2>Barry-Expense Tracker</h2>
+        </div>
+
+        <div class="header-actions">
+            <span id="userName">Welcome</span>
+            <button id="logoutBtn">Logout</button>
+        </div>
+    </header>
+
+    <main class="dashboard">
+
+        <section class="welcome-section">
+            <h1>Dashboard</h1>
+            <p>Monitor your income and expenses.</p>
+        </section>
+
+        <!-- SUMMARY CARDS -->
+        <section class="summary-container">
+
+            <div class="summary-card">
+                <h3>Total Income</h3>
+                <p id="totalIncome">₦0.00</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Total Expenses</h3>
+                <p id="totalExpenses">₦0.00</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Available Balance</h3>
+                <p id="balance">₦0.00</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Transactions</h3>
+                <p id="transactionCount">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Biggest Spending Category</h3>
+                <p id="biggestCategory">None</p>
+            </div>
+
+        </section>
+
+
+        <!-- CATEGORY MANAGEMENT -->
+        <section class="category-management">
+            <div class="category-management-heading">
+                <div>
+                    <h2>Category Management</h2>
+                    <p>Create and organise your income and expense categories.</p>
+                </div>
+            </div>
+
+            <div class="category-form">
+                <div class="category-field">
+                    <label for="categoryType">Category Type</label>
+                    <select id="categoryType">
+                        <option value="expense">Expense</option>
+                        <option value="income">Income</option>
+                    </select>
+                </div>
+
+                <div class="category-field category-name-field">
+                    <label for="categoryName">Category Name</label>
+                    <input type="text" id="categoryName" maxlength="40"
+                        placeholder="Enter category name">
+                </div>
+
+                <button type="button" id="addCategoryBtn">Add Category</button>
+            </div>
+
+            <div class="category-list-heading">
+                <h3>Your Categories</h3>
+                <p>Categories linked to transactions cannot be deleted.</p>
+            </div>
+
+            <div id="categoryManagementList" class="category-management-list">
+                <p class="category-empty">Loading categories...</p>
+            </div>
+        </section>
+
+
+
+        <!-- TRANSACTION ACTIONS -->
+        <section class="transaction-actions">
+
+            <h2>Transactions</h2>
+
+            <button id="addTransactionBtn">Add Transaction</button>
+
+        </section>
+
+        <!-- FILTERS -->
+        <section class="filter-section">
+
+            <input type="month" id="monthFilter">
+
+            <select id="typeFilter">
+                <option value="">All Types</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+            </select>
+
+            <select id="categoryFilter">
+                <option value="">All Categories</option>
+            </select>
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search description..."
+            >
+
+            <button id="filterBtn">Filter</button>
+            <button id="clearFilterBtn">Clear</button>
+
+        </section>
+
+        <!-- TRANSACTION TABLE -->
+        <section class="table-section">
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Category</th>
+                            <th>Amount</th>
+                            <th>Description</th>
+                            <th>Receipt</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="transactionList">
+                        <tr>
+                            <td colspan="7">Loading transactions...</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- ADD / EDIT TRANSACTION MODAL -->
+        <div id="transactionModal" class="modal">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h2 id="modalTitle">Add Transaction</h2>
+                    <button type="button" id="closeModalBtn">&times;</button>
+                </div>
+
+                <form id="transactionForm">
+
+                    <!-- Identifies the transaction being edited -->
+                    <input type="hidden" id="transactionId">
+
+                    <label for="transactionType">Transaction Type</label>
+                    <select id="transactionType" required>
+                        <option value="">Select Type</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+
+                    <label for="transactionCategory">Category</label>
+                    <select id="transactionCategory" required>
+                        <option value="">Select Category</option>
+                    </select>
+
+                    <label for="amount">Amount (₦)</label>
+                    <input
+                        type="number"
+                        id="amount"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+
+                    <label for="transactionDate">Date</label>
+                    <input type="date" id="transactionDate" required>
+
+                    <label for="description">Description</label>
+                    <textarea
+                        id="description"
+                        maxlength="100"
+                        rows="3"
+                    ></textarea>
+
+                    <label for="receipt">Receipt (JPEG, PNG or PDF)</label>
+                    <input
+                        type="file"
+                        id="receipt"
+                        accept=".jpg,.jpeg,.png,.pdf"
+                    >
+
+                    <!-- Existing receipt information -->
+                    <div id="currentReceiptSection" style="display: none;">
+
+                        <p id="currentReceiptText">Current receipt attached.</p>
+
+                        <label>
+                            <input type="checkbox" id="removeReceipt">
+                            Remove existing receipt
+                        </label>
+
+                    </div>
+
+                    <button type="submit" id="saveTransactionBtn">
+                        Save Transaction
+                    </button>
+
+                    <p id="transactionMessage"></p>
+                    
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="../js/dashboard.js"></script>
+
+</body>
+</html>

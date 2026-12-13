@@ -1,0 +1,273 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: rgb(29, 1, 1);
+    color: #222;
+    line-height: 1.6;
+}
+
+/* Header */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background-color: white;
+    border-bottom: 1px solid #e5e5e5;
+    flex-wrap: wrap;
+    gap: 15px;
+    background-color:  #1a0106;
+    
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #f15073;
+    
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a,
+.auth a {
+    text-decoration: none;
+    color:white;
+    font-size: 15px;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+nav a:hover,
+.login:hover {
+    color:#f1073a;
+}
+
+.auth {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.signup,
+.primary-btn {
+    background-color:#f1073a;;
+    color: white !important;
+    padding: 11px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.signup:hover,
+.primary-btn:hover {
+    background-color:#f1073a;
+}
+
+/* Homepage hero */
+
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    padding: 75px 7%;
+    min-height: 520px;
+}
+
+.up {
+    flex: 1;
+}
+
+.up img {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 80% 80% 50% 80%;
+    display: block;
+}
+
+.middle {
+    flex: 1;
+}
+
+.tagline {
+    color: #f1073a;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.middle h1 {
+    font-size: 43px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.middle h1 span {
+    display: block;
+    color: #f1073a;
+}
+
+.intro {
+    color: white;
+    font-size: 16px;
+    margin-bottom: 28px;
+    max-width: 470px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.secondary-btn {
+    padding: 10px 20px;
+    border: 1px solid #f1073a;
+    border-radius: 6px;
+    color: #f1073a;
+    text-decoration: none;
+}
+
+.secondary-btn:hover {
+    background-color: #e8f4ef;
+}
+
+/* Features */
+
+.features {
+    background-color: white;
+    padding: 70px 7%;
+    text-align: center;
+}
+
+.features h2,
+.bottom h2 {
+    color: black;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.section-intro {
+    color: white;
+    margin-bottom: 40px;
+}
+
+.feature-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.feature-card {
+    background-color: #f1073a;
+    padding: 30px 25px;
+    border-radius: 10px;
+    flex: 1;
+    min-width: 220px;
+    max-width: 350px;
+    text-align: left;
+    border: 1px solid #e9eeee;
+}
+
+.feature-card h3 {
+    color:#f1073a;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: bisque;
+    font-size: 15px;
+}
+
+/* How it works */
+
+.bottom {
+    text-align: center;
+    padding: 75px 7%;
+    background-color: #eaf4ef;
+}
+
+.bottom p {
+    max-width: 650px;
+    margin: 12px auto;
+    color: #f1073a;
+}
+
+.bottom .primary-btn {
+    display: inline-block;
+    margin-top: 20px;
+}
+
+/* Footer */
+
+footer {
+    background-color: #f1073a;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    font-size: 14px;
+}
+
+/* Mobile screen */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .container {
+        flex-direction: column;
+        padding: 45px 7%;
+    }
+
+    .middle {
+        text-align: center;
+    }
+
+    .middle h1 {
+        font-size: 34px;
+    }
+
+    .intro {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .up img {
+        max-width: 100%;
+    }
+
+    .features h2,
+    .bottom h2 {
+        font-size: 25px;
+    }
+}

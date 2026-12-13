@@ -1,0 +1,108 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {text-align: center;
+    background-color: navy;
+    
+}
+body h1{color:yellow;}
+body h2{color:blue;}
+.circle{padding: 20px;
+    border-radius: 50% 40px 60px 90px;
+    width: 10%;
+background-color: rgb(92, 107, 238);}
+
+span{color:yellow;}
+span.Expense{color:white;}
+span.Expense2{color:navy}
+.Tracker{color:blue;}
+.circles{display: flex;
+    background-color:blue;
+    display: flex;
+flex-direction:row;
+gap: 30px;}
+
+.main-container{
+    font-family: Arial, sans-serif;
+    background-color: navy;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+
+}
+.auth-container {
+    background-color: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.auth-container h1 {
+    text-align: center;
+    color: navy;
+    margin-bottom: 10px;
+}
+
+.auth-container > p {
+    text-align: center;
+    color: gray;
+    margin-bottom: 20px;
+}
+
+#signupForm,
+#loginForm {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid lightgray;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: navy;
+}
+
+button {
+    padding: 13px;
+    background-color: navy;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: darkblue;
+}
+
+#message {
+    margin-top: 15px;
+    text-align: center;
+    color: red;
+    font-size: 14px;
+}
+
+.auth-container a {
+    color: navy;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.auth-container a:hover {
+    text-decoration: underline;
+}
